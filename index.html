@@ -178,6 +178,14 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-left:auto}
 footer a:hover{color:var(--fg)}
 
 
+
+/* 🌐 Fon: Autodesk uslubidagi 3D sim to'r (wireframe) — sekin to'lqinlanadi */
+.hero{overflow:hidden;isolation:isolate}
+#mesh{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s var(--e)}
+#mesh.on{opacity:1}
+@media (max-width:900px){#mesh.on{opacity:.5}}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;z-index:-1;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+
 /* foyda */
 .why .sh{margin-bottom:36px;grid-template-columns:1fr;gap:18px}
 .why h2 span{display:block}.why h2 span:nth-child(-n+2){color:var(--mute)}.why h2 em{font-style:normal;color:var(--acc)}
@@ -217,7 +225,7 @@ footer a:hover{color:var(--fg)}
   <a class="btn" data-app="/kirish" href="https://app.lahzam.uz/kirish">Kirish</a>
 </div></nav>
 
-<header class="hero"><div class="w">
+<header class="hero"><canvas id="mesh" aria-hidden="true"></canvas><div class="w">
   <div>
     <div class="pill fade d1"><b>Yangi</b> Birinchi 200 kishiga 1 oy Lahzam+ bepul</div>
     <h1><span class="ln"><span>Har lahza</span></span><span class="ln"><span>yoningizda<em>.</em></span></span></h1>

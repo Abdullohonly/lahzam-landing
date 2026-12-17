@@ -36,6 +36,73 @@
 
   if (reduce) return;
 
+  // 🌐 3D sim to'r: perspektivadagi tekislik, nuqtalar balandligi to'lqin bilan o'zgaradi; cho'qqilar to'q sariq
+  const cv = document.getElementById('mesh');
+  // 🎉 Konfetti varianti: yumshoq tushib turuvchi rangli qog'ozchalar (brend ranglari), sichqonchadan sal qochadi
+  if (cv && cv.getContext && (cv.dataset.bg === 'konfetti' || /[?&]bg=konfetti/.test(location.search))) {
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, vis = true, run = 0, last = performance.now();
+    const COL = ['#FF5A1F', '#FFB347', '#E8457A', '#7AA7FF', '#5EE6A8', '#F5C04A', '#C4B5FD'];
+    const N = innerWidth < 700 ? 46 : 110; let P = [];
+    const size = () => { const d = Math.min(1.5, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+    const mk = y => ({ x: Math.random() * W, y: y ?? Math.random() * H, w: 6 + Math.random() * 8, h: 3 + Math.random() * 5, c: COL[Math.random() * COL.length | 0],
+      vy: 14 + Math.random() * 26, sw: Math.random() * 6.28, sp: .6 + Math.random() * 1.4, r: Math.random() * 6.28, vr: (Math.random() - .5) * 2.4, round: Math.random() < .28 });
+    let mx = -999, my = -999; if (fine) addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; }, { passive: true });
+    const draw = now => {
+      run = 0; if (!vis || document.hidden) return;
+      const dt = Math.min(.05, (now - last) / 1000); last = now; ctx.clearRect(0, 0, W, H);
+      for (const p of P) {
+        p.sw += dt * p.sp; p.y += p.vy * dt; p.x += Math.sin(p.sw) * 18 * dt; p.r += p.vr * dt;
+        const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy; if (d2 < 9000) { const k = (9000 - d2) / 9000 * 90 * dt; p.x += dx / Math.sqrt(d2 + 1) * k * 3; p.y += dy / Math.sqrt(d2 + 1) * k; }
+        if (p.y > H + 20) Object.assign(p, mk(-20));
+        const flip = Math.cos(p.sw * 2.2); // aylanib tushayotgandek: eni torayib-kengayadi
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.max(.15, Math.abs(flip))); ctx.globalAlpha = .55 + .35 * Math.abs(flip); ctx.fillStyle = p.c;
+        if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.h, 0, 6.28); ctx.fill(); } else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      run = requestAnimationFrame(draw);
+    };
+    const kickK = () => { if (!run && vis && !document.hidden) { last = performance.now(); run = requestAnimationFrame(draw); } };
+    size(); P = Array.from({ length: N }, () => mk()); addEventListener('resize', () => { size(); kickK(); });
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; kickK(); }).observe(cv);
+    document.addEventListener('visibilitychange', kickK);
+    requestAnimationFrame(() => cv.classList.add('on')); kickK();
+  } else if (cv && cv.getContext) {
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, DPR = 1, vis = true, run = 0, t0 = performance.now();
+    const COLS = 64, ROWS = 30;
+    const size = () => { DPR = Math.min(1.5, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+    const wave = (x, z, t) => Math.sin(x * .55 + t * .6) * .55 + Math.sin(z * .7 - t * .45) * .45 + Math.sin((x + z) * .35 + t * .3) * .6;
+    let mx = 0, my = 0;
+    if (fine) addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - .5); my = (e.clientY / innerHeight - .5); }, { passive: true });
+    const draw = now => {
+      run = 0; if (!vis || document.hidden) return;
+      const t = (now - t0) / 1000, dark = root.getAttribute('data-theme') === 'dark';
+      ctx.clearRect(0, 0, W, H);
+      const cx = W * (.62 + mx * .04), hor = H * (.46 + my * .03), f = Math.min(W, H) * 1.15;
+      const P = [];
+      for (let r = 0; r < ROWS; r++) { const row = []; const z = 1.6 + r * .36;
+        for (let c = 0; c < COLS; c++) { const x = (c - (COLS - 1) / 2) * .4; const y = wave(x, z, t);
+          const s = f / (z * 2.2); row.push([cx + x * s, hor + (1.25 - y * .32) * s, y, z]); }
+        P.push(row); }
+      ctx.lineWidth = 1;
+      const base = dark ? '244,242,238' : '17,17,19';
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const p = P[r][c], fade = Math.max(0, 1 - r / ROWS) * Math.min(1, (r + 1) / 4), a = fade * (dark ? .13 : .09);
+        const hot = Math.max(0, p[2] - .55); // cho'qqi → to'q sariq
+        ctx.strokeStyle = hot > 0 ? `rgba(255,90,31,${Math.min(.55, a * 2.2 + hot * .38 * fade)})` : `rgba(${base},${a})`;
+        ctx.beginPath();
+        if (c < COLS - 1) { const q = P[r][c + 1]; ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); }
+        if (r < ROWS - 1) { const q = P[r + 1][c]; ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); }
+        ctx.stroke();
+      }
+      run = requestAnimationFrame(draw);
+    };
+    const kickM = () => { if (!run && vis && !document.hidden) run = requestAnimationFrame(draw); };
+    size(); addEventListener('resize', () => { size(); kickM(); });
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; kickM(); }).observe(cv);
+    document.addEventListener('visibilitychange', kickM);
+    requestAnimationFrame(() => cv.classList.add('on')); kickM();
+  }
+
   // 📱 telefon sichqonchaga yumshoq ergashadi va scroll'da ozgina buriladi
   const ph = document.getElementById('phone');
   let tx = -8, ty = 4, cx = -8, cy = 4, raf = 0;
