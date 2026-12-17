@@ -11,7 +11,7 @@
   if (intro) {
     let done = false; const t0 = performance.now();
     const finish = fast => { if (done) return; done = true; root.classList.add('introdone'); if (fast) intro.classList.add('gone'); ready(); setTimeout(() => intro.remove(), fast ? 600 : 900); };
-    setTimeout(() => finish(false), Math.max(0, 2350 - (performance.now() - t0)));
+    setTimeout(() => finish(reduce), reduce ? 1200 : Math.max(0, 2350 - (performance.now() - t0)));
     intro.addEventListener('click', () => finish(true)); addEventListener('keydown', () => finish(true), { once: true });
   } else (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]) : Promise.resolve()).then(ready);
 

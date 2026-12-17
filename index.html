@@ -59,7 +59,7 @@ html.nointro #intro{display:none}
 .in-word span:nth-child(1){animation-delay:.85s}.in-word span:nth-child(2){animation-delay:.92s}.in-word span:nth-child(3){animation-delay:.99s}.in-word span:nth-child(4){animation-delay:1.06s}.in-word span:nth-child(5){animation-delay:1.13s}.in-word span:nth-child(6){animation-delay:1.2s}
 .in-tag{position:absolute;left:0;right:0;top:calc(100% + 18px);text-align:center;font:500 clamp(14px,1.4vw,17px)/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#86868B;opacity:0;animation:inTag .8s ease 1.45s forwards;white-space:nowrap}
 @media (max-width:640px){.in-tag{letter-spacing:.18em;font-size:12px}}
-.in-skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:500 13px var(--sans);color:#55555a;opacity:0;animation:inTag .6s ease 1s forwards}
+.in-skip{position:absolute;bottom:28px;left:0;right:0;text-align:center;font:500 13px var(--sans);color:#55555a;opacity:0;animation:inTag .6s ease 1s forwards}
 @keyframes inPop{to{transform:none;opacity:1}}
 @keyframes inDraw{to{stroke-dashoffset:0}}
 @keyframes inFill{to{fill:#fff}}
@@ -68,6 +68,7 @@ html.nointro #intro{display:none}
 @keyframes inTag{to{opacity:1}}
 @keyframes inGlow{40%{opacity:1}100%{opacity:.8;transform:scale(1.25)}}
 @keyframes inUp{to{transform:translateY(-100%);visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#intro{animation:none!important}#intro::before{opacity:.8!important}.in-logo,.in-word span,.in-tag,.in-skip{opacity:1!important;transform:none!important}.in-logo path{fill:#fff!important;stroke-dashoffset:0!important}.in-logo circle{transform:none!important}}
 #intro.gone{animation:inUp .5s cubic-bezier(.76,0,.24,1) forwards}
 /* menyu */
 nav{position:fixed;inset:12px 0 auto;z-index:50}
