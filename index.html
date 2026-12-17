@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#000000">
 <title>Lahzam — Har lahza yoningizda!</title>
 <meta name="description" content="Lahzam — o‘zbekcha ijtimoiy tarmoq: har kuni Kun savoli, Lahzalar, guruhlar, shaxsiy chat va o‘yinlar. Bepul, telefon va kompyuterda.">
+<script src="/intro.js"></script>
 <link rel="canonical" href="https://lahzam.uz/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="keywords" content="Lahzam, ijtimoiy tarmoq, o‘zbekcha ijtimoiy tarmoq, chat, guruhlar, Kun savoli, Lahzalar, O‘zbekiston">
@@ -44,6 +45,30 @@ h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.05em;margin:0;
 .ey{font:600 15px/1 var(--sans);color:#FF7A3D;letter-spacing:.01em}
 .mute{color:var(--mute)}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:#fff;color:#000;padding:10px 16px;border-radius:12px;font-weight:600;transition:top .2s}.skip:focus{top:12px}
+/* 🎬 ochilish animatsiyasi (3 s) */
+#intro{position:fixed;inset:0;z-index:200;background:#000;display:grid;place-items:center;overflow:hidden;animation:inUp .75s cubic-bezier(.76,0,.24,1) 2.3s forwards}
+html.nointro #intro{display:none}
+#intro::before{content:"";position:absolute;width:70vmin;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,31,.55),rgba(232,38,94,.18) 55%,transparent);filter:blur(30px);opacity:0;animation:inGlow 2.4s ease .2s forwards}
+.in-wrap{display:flex;align-items:center;gap:clamp(12px,2vw,22px);position:relative}
+.in-logo{width:clamp(64px,9vw,104px);height:auto;transform:scale(.4) rotate(-14deg);opacity:0;animation:inPop .9s cubic-bezier(.3,1.6,.5,1) .15s forwards}
+.in-logo rect{fill:#FF5A1F}
+.in-logo path{fill:transparent;stroke:#fff;stroke-width:7;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:inDraw .7s ease .55s forwards,inFill .3s ease 1.15s forwards}
+.in-logo circle{fill:#121212;transform-origin:72px 30px;transform:scale(0);animation:inDot .5s cubic-bezier(.3,1.8,.5,1) 1.2s forwards}
+.in-word{display:flex;font:800 clamp(52px,8vw,96px)/1 var(--disp);letter-spacing:-.05em;color:#fff;overflow:hidden;padding:.06em 0 .14em}
+.in-word span{display:inline-block;transform:translateY(110%);animation:inRise .7s cubic-bezier(.16,1,.3,1) forwards}
+.in-word span:nth-child(1){animation-delay:.85s}.in-word span:nth-child(2){animation-delay:.92s}.in-word span:nth-child(3){animation-delay:.99s}.in-word span:nth-child(4){animation-delay:1.06s}.in-word span:nth-child(5){animation-delay:1.13s}.in-word span:nth-child(6){animation-delay:1.2s}
+.in-tag{position:absolute;left:0;right:0;top:calc(100% + 18px);text-align:center;font:500 clamp(14px,1.4vw,17px)/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#86868B;opacity:0;animation:inTag .8s ease 1.45s forwards;white-space:nowrap}
+@media (max-width:640px){.in-tag{letter-spacing:.18em;font-size:12px}}
+.in-skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:500 13px var(--sans);color:#55555a;opacity:0;animation:inTag .6s ease 1s forwards}
+@keyframes inPop{to{transform:none;opacity:1}}
+@keyframes inDraw{to{stroke-dashoffset:0}}
+@keyframes inFill{to{fill:#fff}}
+@keyframes inDot{to{transform:none}}
+@keyframes inRise{to{transform:none}}
+@keyframes inTag{to{opacity:1}}
+@keyframes inGlow{40%{opacity:1}100%{opacity:.8;transform:scale(1.25)}}
+@keyframes inUp{to{transform:translateY(-100%);visibility:hidden}}
+#intro.gone{animation:inUp .5s cubic-bezier(.76,0,.24,1) forwards}
 /* menyu */
 nav{position:fixed;inset:12px 0 auto;z-index:50}
 nav .w{display:flex;align-items:center;gap:6px;height:56px;max-width:1080px;border-radius:999px;padding:0 8px 0 18px;background:rgba(20,20,22,.62);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid var(--line)}
@@ -196,6 +221,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}footer a
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="in-wrap"><svg class="in-logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="26"/><g transform="translate(20 18) scale(.62)"><path pathLength="1" d="M14 12a8 8 0 0 1 8-8h14a8 8 0 0 1 8 8v46h34a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H30L14 98z"/><circle cx="72" cy="30" r="13"/></g></svg><div class="in-word"><span>l</span><span>a</span><span>h</span><span>z</span><span>a</span><span>m</span></div><div class="in-tag">Har lahza yoningizda</div></div><div class="in-skip">bosing — o‘tkazib yuborish</div></div>
 <a class="skip" href="#foyda">Asosiy qismga o‘tish</a>
 <nav id="nav" aria-label="Asosiy menyu"><div class="w">
   <a class="brand" href="/" aria-label="Lahzam bosh sahifa"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#FF5A1F"/><g transform="translate(20 18) scale(.62)"><path d="M14 12a8 8 0 0 1 8-8h14a8 8 0 0 1 8 8v46h34a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H30L14 98z" fill="#fff"/><circle cx="72" cy="30" r="13" fill="#121212"/></g></svg> lahzam</a>
