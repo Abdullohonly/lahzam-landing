@@ -177,6 +177,22 @@ footer .w{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-left:auto}
 footer a:hover{color:var(--fg)}
 
+
+/* foyda */
+.why .sh{margin-bottom:36px;grid-template-columns:1fr;gap:18px}
+.why h2 span{display:block}.why h2 span:nth-child(-n+2){color:var(--mute)}.why h2 em{font-style:normal;color:var(--acc)}
+.wl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wl li{display:grid;grid-template-columns:64px 1fr 1.25fr;gap:28px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line);position:relative}
+.wl li::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--e) .25s}
+.wl li.in::before{transform:scaleX(1)}
+.wl .no{font:700 14px var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
+.wl .pain{font:800 clamp(22px,2.4vw,30px)/1.15 var(--disp);letter-spacing:-.035em;transition:color .8s var(--e)}
+.wl .gain{margin:0;font-size:17px;color:var(--mute);opacity:0;transform:translateX(18px);transition:opacity 1s var(--e) .35s,transform 1s var(--e) .35s}
+.wl li.in .gain{opacity:1;transform:none}
+.wl .gain b{color:var(--fg);font-weight:600}
+.wl li:hover .pain{color:var(--acc)}
+@media (max-width:760px){.wl li{grid-template-columns:40px 1fr;gap:6px 14px;padding:26px 0}.wl .gain{grid-column:2}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1.1s var(--e),transform 1.1s var(--e),filter 1.1s var(--e);transition-delay:calc(var(--i,0)*80ms)}
 .rv.in{opacity:1;transform:none;filter:none}
@@ -196,7 +212,7 @@ footer a:hover{color:var(--fg)}
 <body>
 <nav id="nav"><div class="w">
   <a class="brand" href="/" aria-label="Lahzam bosh sahifa"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#FF5A1F"/><g transform="translate(20 18) scale(.62)"><path d="M14 12a8 8 0 0 1 8-8h14a8 8 0 0 1 8 8v46h34a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H30L14 98z" fill="#fff"/><circle cx="72" cy="30" r="13" fill="#121212"/></g></svg> lahzam</a>
-  <div class="nl"><a href="#imkoniyatlar">Imkoniyatlar</a><a href="#kun-savoli">Kun savoli</a><a href="#oyinlar">O‘yinlar</a><a href="#plus">Lahzam+</a></div>
+  <div class="nl"><a href="#foyda">Nima foydasi?</a><a href="#imkoniyatlar">Imkoniyatlar</a><a href="#kun-savoli">Kun savoli</a><a href="#oyinlar">O‘yinlar</a><a href="#plus">Lahzam+</a></div>
   <button class="ib" id="themeBtn" type="button" aria-label="Tungi rejim">🌙</button>
   <a class="btn" data-app="/kirish" href="https://app.lahzam.uz/kirish">Kirish</a>
 </div></nav>
@@ -227,6 +243,17 @@ footer a:hover{color:var(--fg)}
 </div><div class="scroll-hint" aria-hidden="true"></div></header>
 
 <div class="mq" aria-hidden="true"><div><span>Ochiq maydon</span><span>Lahzalar</span><span>Guruhlar</span><span>Shaxsiy chat</span><span>Kun savoli</span><span>O‘yinlar</span><span>Sovg‘alar</span><span>Lotin ↔ Кирилл</span></div><div><span>Ochiq maydon</span><span>Lahzalar</span><span>Guruhlar</span><span>Shaxsiy chat</span><span>Kun savoli</span><span>O‘yinlar</span><span>Sovg‘alar</span><span>Lotin ↔ Кирилл</span></div></div>
+
+<section id="foyda" class="why"><div class="w">
+  <div class="sh"><div class="rv"><div class="eyebrow">Menga nima foydasi bor?</div><h2><span>Telegram’da o‘qiysiz.</span><span>Instagram’da ko‘rsatasiz.</span><span>Lahzam’da <em>gaplashasiz.</em></span></h2></div><p class="mute rv" style="--i:1">Lahzam — yozib, javob oladigan joy. Buning uchun obunachi, chiroyli rasm yoki tanish-bilish kerak emas.</p></div>
+  <ol class="wl">
+    <li class="rv"><span class="no">01</span><span class="pain">Obunachisiz ham eshitilasiz</span><p class="gain"><b>Postingiz hamma ko‘radigan umumiy lentaga tushadi.</b> Birinchi kuniyoq odamlar o‘qiydi, yoqtiradi va javob yozadi.</p></li>
+    <li class="rv"><span class="no">02</span><span class="pain">Nima yozishni o‘ylab o‘tirmaysiz</span><p class="gain"><b>Har kuni bitta Kun savoli.</b> Hamma bir savolga javob beradi: siz ham yozasiz, boshqalarnikini o‘qiysiz.</p></li>
+    <li class="rv"><span class="no">03</span><span class="pain">Hammasi o‘zbekcha</span><p class="gain"><b>Ilova ham, odamlar ham, mavzular ham o‘zimizniki.</b> Istalgan postni lotin yoki kirill alifbosida o‘qiysiz.</p></li>
+    <li class="rv"><span class="no">04</span><span class="pain">Do‘stlar bilan bir joyda</span><p class="gain"><b>Chat, guruhlar va o‘yinlar bitta ilovada.</b> Chatda @xo deb yozsangiz, X/O shu yerning o‘zida boshlanadi.</p></li>
+    <li class="rv"><span class="no">05</span><span class="pain">Yengil va bepul</span><p class="gain"><b>Do‘kondan yuklab olish shart emas:</b> brauzerda ochiladi, xohlasangiz bir bosishda telefoningizga ilova kabi qo‘shasiz.</p></li>
+  </ol>
+</div></section>
 
 <section id="imkoniyatlar"><div class="w">
   <div class="sh"><div class="rv"><div class="eyebrow">Imkoniyatlar</div><h2>Kerakli hamma narsa. Ortiqchasi yo‘q.</h2></div><p class="mute rv" style="--i:1">Lahzam cheksiz lentaga emas, suhbatga qurilgan. Har bir joyga bir bosishda o‘tasiz.</p></div>
