@@ -24,6 +24,8 @@
   // 📝 bayonot: so'zlar scroll bilan birma-bir yonadi
   const st = document.getElementById('stmt'), ws = st ? [...st.querySelectorAll('.wd')] : [];
   const hero = document.getElementById('hero'), gz = document.getElementById('oyinlar');
+  // 🔤 Lotin ↔ Кирилл kartasi o'zi almashib turadi
+  const sc = document.querySelector('.ui-sc'); if (sc && !reduce) setInterval(() => sc.classList.toggle('flip'), 2600);
   if (reduce) { ws.forEach(w => w.classList.add('on')); return; }
 
   let tick = false;

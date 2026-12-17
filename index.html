@@ -97,11 +97,31 @@ nav .w{display:flex;align-items:center;gap:6px;height:56px;max-width:1080px;bord
 .t .k{font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .t h3{font-size:clamp(26px,2.5vw,36px);line-height:1.05;margin:14px 0 10px}
 .t p{margin:0;color:#A1A1A6;font-size:16.5px;max-width:28em}
-.t .big{font:800 clamp(64px,7vw,108px)/1 var(--disp);letter-spacing:-.06em;margin-top:auto;padding-top:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
 .t .shot{margin:28px -34px -140px auto;width:62%;border-radius:28px 28px 0 0;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;align-self:flex-end}
 .t .shot img{width:100%;height:auto}
 .t.glow::before{content:"";position:absolute;inset:auto -20% -40% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,31,.35),transparent);z-index:-1}
-.t .kir{font:800 clamp(40px,4.4vw,64px)/1.05 var(--disp);letter-spacing:-.05em;margin-top:auto;padding-top:24px}.t .kir span{color:var(--mute)}
+.ui-q,.ui-sc,.ui-xo,.ui-hs{margin-top:auto;padding-top:26px}
+.ui-q{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);min-width:0}
+.q-c{background:linear-gradient(135deg,#1c1c20,#2a1a14);border-radius:18px;padding:14px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}.q-c small{font:700 11px/1 var(--sans);letter-spacing:.14em;color:#FF8A5C}.q-c b{display:block;font:700 17px/1.3 var(--disp);letter-spacing:-.02em;margin-top:6px}
+.q-a{min-width:0;display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:14px;padding:9px 12px;font-size:14.5px;color:#D1D1D6}
+.q-a i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 12px var(--disp);font-style:normal;color:#121212}
+.q-a span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q-a em{font-style:normal;font-weight:600;color:var(--mute);font-size:13px}
+.q-a.top{box-shadow:inset 0 0 0 1px rgba(255,90,31,.45)}.q-a.top em{color:#FF6B8A}
+.ui-sc{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.sc-b{position:relative;background:var(--acc);color:#fff;border-radius:20px 20px 6px 20px;padding:11px 15px;font-size:15.5px;align-self:flex-end;max-width:100%;display:grid}
+.sc-b span,.sc-t b{grid-area:1/1;transition:opacity .5s var(--e),transform .5s var(--e)}
+.sc-t{display:grid;font:600 13px var(--sans);color:var(--mute);background:var(--card2);border-radius:999px;padding:6px 14px}
+.cyr{opacity:0;transform:translateY(6px)}
+.flip .lat{opacity:0;transform:translateY(-6px)}.flip .cyr{opacity:1;transform:none}
+.ui-xo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.xo-m{background:var(--acc);color:#fff;border-radius:16px 16px 6px 16px;padding:8px 13px;font-weight:600;font-size:14px}
+.xo-g{display:grid;grid-template-columns:repeat(3,30px);gap:4px}.xo-g i{width:30px;height:30px;border-radius:8px;background:var(--card2);display:grid;place-items:center;font:700 16px var(--disp);font-style:normal;color:#C7C7CC}.xo-g i.win{color:#FF5A1F;box-shadow:inset 0 0 0 1px rgba(255,90,31,.5)}
+.xo-s{font-size:13px;color:var(--mute);width:100%}
+.ui-hs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:230px}
+.ui-hs i{aspect-ratio:1;border-radius:13px;background:var(--card2)}
+.ui-hs i.lz{background:none;animation:pop 3.2s var(--e) infinite}.ui-hs i.lz svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 14px rgba(255,90,31,.45))}
+.ui-hs b{grid-column:1/-1;font:600 13px var(--sans);color:var(--mute)}
+@keyframes pop{0%,55%,100%{transform:none}65%{transform:scale(1.14)}75%{transform:scale(.96)}}
 /* scrollytelling: chapda telefon, o'ngda bosqichlar */
 .show{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
 .show .pin{position:sticky;top:max(90px,calc(50vh - 330px));height:max-content;justify-self:center;width:min(330px,100%)}
@@ -205,10 +225,17 @@ footer .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}footer a
   <div class="sh rv"><div class="ey">Menga nima foydasi bor?</div><h2>Yozasiz — javob keladi.</h2><p>Lahzam — yozib, javob oladigan joy. Buning uchun obunachi, chiroyli rasm yoki tanish-bilish kerak emas.</p></div>
   <div class="tiles">
     <div class="t wide glow rv"><div class="k">01 · Ochiq maydon</div><h3>Obunachisiz ham eshitilasiz.</h3><p>Postingiz hamma ko‘radigan umumiy lentaga tushadi. Birinchi kundanoq.</p><div class="shot"><img src="/scr-home.webp" alt="" loading="lazy" width="640" height="1089"></div></div>
-    <div class="t wide rv" style="--i:1"><div class="k">02 · Kun savoli</div><h3>Nima yozishni o‘ylab o‘tirmaysiz.</h3><p>Har kuni hamma uchun bitta savol. Siz yozasiz, boshqalarnikini o‘qiysiz — eng yoqtirilganlari tepaga chiqadi.</p><div class="big">1 savol.<br>Har kuni.</div></div>
-    <div class="t rv"><div class="k">03 · O‘zimizniki</div><h3>Hammasi o‘zbekcha.</h3><p>Ilova ham, odamlar ham, mavzular ham.</p><div class="kir">Lotin<br><span>↔</span> Кирилл</div></div>
-    <div class="t rv" style="--i:1"><div class="k">04 · Bir joyda</div><h3>Chat, guruh, o‘yin.</h3><p>Do‘stlar bilan bitta ilovada — ilovadan ilovaga sakramaysiz.</p><div class="big">3 in 1</div></div>
-    <div class="t rv" style="--i:2"><div class="k">05 · Yengil</div><h3>Bepul. Do‘konsiz.</h3><p>Brauzerda ochiladi, xohlasangiz bir bosishda telefonga ilova kabi qo‘shasiz.</p><div class="big">0 so‘m</div></div>
+    <div class="t wide rv" style="--i:1"><div class="k">02 · Kun savoli</div><h3>Nima yozishni o‘ylab o‘tirmaysiz.</h3><p>Har kuni hamma uchun bitta savol. Eng yoqtirilgan javoblar tepaga chiqadi.</p>
+      <div class="ui-q" aria-hidden="true"><div class="q-c"><small>✦ BUGUNGI SAVOL</small><b>Bolalikdagi eng shirin xotirangiz?</b></div>
+        <div class="q-a top"><i style="background:#BDEBD6">M</i><span>Buvimning tandirdan chiqqan non hidi</span><em>♥ 48</em></div>
+        <div class="q-a"><i style="background:#C9E4FF">J</i><span>Qishda hovlida qorbobo yasaganimiz</span><em>♥ 31</em></div>
+        <div class="q-a"><i style="background:#FFD9C7">A</i><span>Dadam bilan birinchi marta baliq tutganim</span><em>♥ 19</em></div></div></div>
+    <div class="t rv"><div class="k">03 · O‘zimizniki</div><h3>Hammasi o‘zbekcha.</h3><p>Har kim o‘z alifbosida o‘qiydi — bir bosishda.</p>
+      <div class="ui-sc" aria-hidden="true"><div class="sc-b"><span class="lat">Salom! Bugun choyxonaga boramizmi?</span><span class="cyr">Салом! Бугун чойхонага борамизми?</span></div><div class="sc-t"><b class="lat">Lotin</b><b class="cyr">Кирилл</b></div></div></div>
+    <div class="t rv" style="--i:1"><div class="k">04 · Bir joyda</div><h3>Chat, guruh va o‘yin.</h3><p>Ilovadan ilovaga sakramaysiz.</p>
+      <div class="ui-xo" aria-hidden="true"><div class="xo-m">@xo</div><div class="xo-g"><i>✕</i><i></i><i>○</i><i></i><i>✕</i><i></i><i>○</i><i></i><i class="win">✕</i></div><div class="xo-s">🏆 Malika yutdi!</div></div></div>
+    <div class="t rv" style="--i:2"><div class="k">05 · Yengil</div><h3>Do‘kon shart emas.</h3><p>Brauzerda ochiladi. Xohlasangiz telefoningizga ilova kabi qo‘shasiz.</p>
+      <div class="ui-hs" aria-hidden="true"><i></i><i></i><i></i><i class="lz"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#FF5A1F"/><g transform="translate(20 18) scale(.62)"><path d="M14 12a8 8 0 0 1 8-8h14a8 8 0 0 1 8 8v46h34a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H30L14 98z" fill="#fff"/><circle cx="72" cy="30" r="13" fill="#121212"/></g></svg></i><i></i><i></i><i></i><i></i><b>Bosh ekranga qo‘shish</b></div></div>
   </div>
 </div></section>
 
