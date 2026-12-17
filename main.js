@@ -34,6 +34,11 @@
     if (reduce) ws.forEach(w => w.classList.add('on')); else { paint(); addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); }
   }
 
+
+  // ✦ scroll progress va bento kartalarda sichqoncha ortidan yorug'lik
+  const pr = document.getElementById('prog');
+  if (pr) { const up = () => { const h = document.documentElement.scrollHeight - innerHeight; pr.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); }; up(); addEventListener('scroll', up, { passive: true }); addEventListener('resize', up); }
+  if (fine) document.querySelectorAll('.f').forEach(f => f.addEventListener('pointermove', e => { const r = f.getBoundingClientRect(); f.style.setProperty('--mx', (e.clientX - r.left) + 'px'); f.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true }));
   if (reduce) return;
 
   // 🌐 Fon: Autodesk uslubidagi 3D relyef (wireframe). Sekin to'lqinlanadi, ustidan to'q sariq yorug'lik chizig'i o'tadi,
